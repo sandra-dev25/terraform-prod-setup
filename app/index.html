@@ -1,9 +1,396 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>DevOps CI/CD Demo</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudInfra | AWS DevOps Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111c30;
+      --border: #24334d;
+      --primary: #60a5fa;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 20px 7%;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .tag {
+      color: var(--green);
+      font-size: 13px;
+      background: #12302d;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 24px;
+    }
+
+    .hero {
+      padding: 35px 0;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.2;
+      margin: 15px 0;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    section {
+      margin: 45px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-top: 0;
+      font-size: 17px;
+    }
+
+    .metric {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .card p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 25px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .node {
+      background: #1d2c45;
+      padding: 14px 20px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .arrow {
+      color: var(--primary);
+      font-size: 22px;
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .modules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .module {
+      background: #20243e;
+      color: #c4b5fd;
+      border: 1px solid #42396b;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-family: monospace;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
 </head>
+
 <body>
-  <h1>Hello from Terraform + CI/CD + Docker 🚀</h1>
+
+  <header>
+    <div class="brand">CloudInfra</div>
+    <div class="tag">DevOps Portfolio Project</div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="eyebrow">
+        AWS CLOUD | TERRAFORM | CI/CD
+      </div>
+
+      <h1>Scalable AWS Infrastructure<br>
+        Through Automation</h1>
+
+      <p>
+        A hands-on cloud engineering project demonstrating
+        modular infrastructure provisioning, network
+        segmentation, automated container image publishing,
+        load balancing and dynamic resource scaling.
+      </p>
+
+      <a href="https://github.com/sandra-dev25/terraform-prod-setup">
+        Explore source code &rarr;
+      </a>
+    </section>
+
+    <section>
+      <h2>Infrastructure Configuration</h2>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Virtual Private Cloud</h3>
+          <div class="metric">10.0.0.0/16</div>
+          <p>Isolated AWS network with public and private subnets.</p>
+        </div>
+
+        <div class="card">
+          <h3>Network Segmentation</h3>
+          <div class="metric">4 Subnets</div>
+          <p>Two public and two private subnets.</p>
+        </div>
+
+        <div class="card">
+          <h3>Auto Scaling Group</h3>
+          <div class="metric">1 - 3</div>
+          <p>Minimum 1, desired 2 and maximum 3 EC2 instances.</p>
+        </div>
+
+        <div class="card">
+          <h3>Container Registry</h3>
+          <div class="metric">Amazon ECR</div>
+          <p>Centralized storage for versioned Docker images.</p>
+        </div>
+
+      </div>
+
+      <p class="note">
+        Values represent Terraform configuration,
+        not live infrastructure metrics.
+      </p>
+    </section>
+
+    <section>
+      <h2>Infrastructure Architecture</h2>
+
+      <div class="flow">
+        <div class="node">Internet</div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">Application Load Balancer</div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">Target Group</div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">EC2 Auto Scaling Group</div>
+      </div>
+
+      <p>
+        The load balancer is associated with public subnets,
+        while application instances are configured within
+        private subnets. A NAT Gateway is enabled for
+        outbound connectivity.
+      </p>
+    </section>
+
+    <section>
+      <h2>Monitoring &amp; Auto Scaling</h2>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Scale Out</h3>
+          <div class="metric">&gt; 70%</div>
+          <p>CloudWatch CPU alarm triggers a scaling policy
+             to add one EC2 instance.</p>
+        </div>
+
+        <div class="card">
+          <h3>Scale In</h3>
+          <div class="metric">&lt; 30%</div>
+          <p>CloudWatch CPU alarm triggers a scaling policy
+             to remove one EC2 instance.</p>
+        </div>
+
+        <div class="card">
+          <h3>Evaluation Period</h3>
+          <div class="metric">2 x 60s</div>
+          <p>Configured CPU alarm evaluation periods.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>Container Image Delivery Pipeline</h2>
+
+      <div class="flow">
+        <div class="node">GitHub Push</div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">GitHub Actions</div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">Docker Build</div>
+        <span class="arrow">&rarr;</span>
+        <div class="node">Amazon ECR</div>
+      </div>
+
+      <p>
+        Path-based workflow triggers automate Docker image
+        builds and publishing to Amazon ECR using Git commit
+        SHA and latest image tags.
+      </p>
+
+      <p class="note">
+        Automated container deployment to EC2 is a planned
+        enhancement.
+      </p>
+    </section>
+
+    <section>
+      <h2>Reusable Terraform Modules</h2>
+
+      <div class="modules">
+        <span class="module">modules/vpc</span>
+        <span class="module">modules/security-group</span>
+        <span class="module">modules/alb</span>
+        <span class="module">modules/asg</span>
+        <span class="module">modules/ecr</span>
+      </div>
+
+      <p>
+        Modular infrastructure configuration separates
+        reusable AWS resources from environment-specific
+        deployment settings.
+      </p>
+    </section>
+
+    <section>
+      <h2>Security &amp; Reliability</h2>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Network Isolation</h3>
+          <p>Application instances configured in private
+             subnets with security group controls.</p>
+        </div>
+
+        <div class="card">
+          <h3>IAM Instance Roles</h3>
+          <p>EC2 instance profiles with AWS Systems Manager
+             permissions.</p>
+        </div>
+
+        <div class="card">
+          <h3>Credential Management</h3>
+          <p>GitHub Secrets used for AWS authentication
+             without hardcoding credentials in workflows.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>Engineering Roadmap</h2>
+
+      <div class="card">
+        <p>
+          Planned enhancements include GitHub OIDC
+          authentication, Trivy vulnerability scanning,
+          non-root containers, restricted SSH access,
+          IMDSv2 enforcement, application-aware health
+          checks and automated container deployment
+          through controlled instance refresh.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Designed and developed by Sandra Sauji<br>
+    AWS Cloud | DevOps | Infrastructure Automation<br><br>
+
+    <a href="https://github.com/sandra-dev25">
+      GitHub Portfolio
+    </a>
+  </footer>
+
 </body>
 </html>
